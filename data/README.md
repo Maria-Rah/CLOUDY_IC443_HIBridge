@@ -9,6 +9,12 @@
   mosaic pixel of element [0, 0].
 * `edge_map_3sigma.npy`: velocity of the HI wing edge (3 sigma, ten consecutive channels) in
   5x5-average spectra, same grid as the excess map (NaN outside 1.1 R).
+* `spectrum_near_B.dat`: 5x5-pixel average spectrum at l = 189.181 deg, b = 2.930 deg, written by
+  `ic443_fastest_hi.py` (`spectrum_fast_2.dat`); it lies 40 arcsec from position B, within the beam, and
+  has the same wing edge, -82.3 km/s. Same columns as `observed_spectrum.dat`.
+* `spectrum_NE.dat`: 5x5-pixel average spectrum at position NE, l = 189.166 deg, b = 3.225 deg (maximum
+  of the excess in the northeastern quadrant), written by `ic443_hi_diagnostic.py`
+  (`spectrum_max_excess_NE.dat`). Same columns.
 * The CGPS FITS files are not redistributed here. Download mosaic MER2
   (`CGPS_MER2_1420_MHz_I_image.fits`, HI line cube) from the Canadian Astronomy Data Centre
   and place the continuum image in this folder to run `make_figure1.py`; the two diagnostic

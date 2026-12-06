@@ -2,7 +2,7 @@
 
 Observational analysis, CLOUDY input files, PLUTO-CLOUDY bridge, and wing-model scripts for the paper
 
-> M. Rah, M. Alizadeh, & A. G. Yeghikyan, *A Kinematic Lower Limit on the Shock Velocity of IC443 from HI 21 cm Observations*, submitted to The Astrophysical Journal (2026).
+> M. Rah, M. Alizadeh, & A. G. Yeghikyan, *A Kinematic Lower Limit on the Velocity of the Shock That Accelerated the Atomic Gas in IC 443 from HI 21 cm Observations*, submitted to The Astrophysical Journal (2026; manuscript AAS81928).
 
 The companion repository [PLUTO_IC443_ShockValidation](https://github.com/Maria-Rah/PLUTO_IC443_ShockValidation)
 contains the PLUTO shock-tube runs and the kinematic analysis.
@@ -25,7 +25,9 @@ contains the PLUTO shock-tube runs and the kinematic analysis.
 | `scripts/make_figure1.py` ... `make_figure7.py` | Figures 1, 2, 4, 5, 7 | |
 | `scripts/reproduce_numbers.py` | Recomputes the numbers of the submitted version that are kept in the revised paper (Sections 2-5, Tables 1-2) and prints them next to the value in the text | all |
 | `scripts/revision_numbers.py` | Recomputes the numbers added in the revision: HI column of the wing and pre-shock density, cooling time and length, kinematic limits for other post-shock states, wing-model fits with both velocity mappings and their sensitivity tests, ionization of the CLOUDY slabs, positions relative to the shocked molecular clumps | Sections 3.2-3.4, 4.2, 5.1-5.5, 5.8, Table 2 |
-| `data/cooling/m-00.cie` | Solar-metallicity collisional-equilibrium cooling function of Sutherland & Dopita (1993, ApJS, 88, 253), used by `revision_numbers.py` | Section 5.5 |
+| `scripts/r2_numbers.py` | Recomputes the numbers added in the second revision: HI column at the wing edge, the pre-shock density it requires and the cooling time at that density at A, B and NE; rms against p, the sigma-p degeneracy, the temperature of the cooled gas, an exponential distribution of shock velocities, two-parameter empirical curves; a seeded moving-block bootstrap of the fit residuals (range of p, tests of p = 2, 11/5, 3) | Sections 4.1, 4.2, 5.5, Tables 2-3 |
+| `data/spectrum_near_B.dat`, `data/spectrum_NE.dat` | HI spectra (5x5 pixel average) near position B (l = 189.181 deg, b = 2.930 deg, 40 arcsec from B, same edge, -82.3 km/s) and at position NE (l = 189.166 deg, b = 3.225 deg), written by `ic443_fastest_hi.py` and `ic443_hi_diagnostic.py` | Sections 5.2, 5.5, Table 3 |
+| `data/cooling/m-00.cie` | Solar-metallicity collisional-equilibrium cooling function of Sutherland & Dopita (1993, ApJS, 88, 253), used by `revision_numbers.py` and `r2_numbers.py` | Section 5.5 |
 | `figures/` | Figures as used in the paper (`wing_model.png` is Figure 5 of the revised paper) | |
 
 ## CLOUDY models
@@ -46,6 +48,7 @@ python extract_tb21.py ../cloudy_inputs/grid_Tobs10000   # T_B(21 cm) of the gri
 python make_figure2.py; python make_figure4.py; python make_figure5.py; python make_figure7.py
 python reproduce_numbers.py                              # numbers of the submitted version kept in the paper
 python revision_numbers.py ../data/cooling/m-00.cie      # numbers added in the revision
+python r2_numbers.py                                     # numbers added in the second revision (about 3 min)
 python ic443_hi_diagnostic.py <HI cube> <1420 MHz image>   # maps and spectra (needs astropy)
 python ic443_fastest_hi.py   <HI cube> <1420 MHz image>   # wing-edge map, fastest HI
 python make_figure1.py    # needs the CGPS 1420 MHz FITS file in data/ (see data/README.md)
